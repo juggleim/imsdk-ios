@@ -94,6 +94,7 @@ NSString *const jUpdateDestroyTime = @"UPDATE message SET destroy_time = ? WHERE
 NSString *const jMessageSendFail = @"UPDATE message SET state = ? WHERE id = ?";
 NSString *const jDeleteMessage = @"UPDATE message SET is_deleted = 1 WHERE";
 NSString *const jClearMessages = @"UPDATE message SET is_deleted = 1 WHERE conversation_type = ? AND conversation_id = ? AND subchannel = ? AND timestamp <= ?";
+NSString *const jCustomRecallWhere = @" conversation_type = ? AND conversation_id = ? AND subchannel = ? AND timestamp >= ? AND timestamp <= ?";
 NSString *const jPurgeMessages = @"DELETE FROM message WHERE timestamp < ?";
 NSString *const jAndSenderIs = @" AND sender = ?";
 NSString *const jUpdateMessage = @"UPDATE message SET type = ?, content = ?, search_content = ?, mention_info = ?,refer_msg_id = ? WHERE id = ?";
@@ -420,6 +421,30 @@ NSString *const jCreateMessageDTConversationTSIndex = @"CREATE INDEX IF NOT EXIS
     NSString *sql = jClearMessages;
     NSMutableArray *args = [[NSMutableArray alloc] initWithArray:@[@(conversation.conversationType), conversation.conversationId, conversation.subChannel, @(startTime)]];
     if(senderId.length > 0) {
+        sql = [sql stringByAppendingString:jAndSenderIs];
+        [args addObject:senderId];
+    }
+    [self.dbHelper executeUpdate:sql
+            withArgumentsInArray:args];
+}
+
+- (void)customUpdateMessageContent:(JMessageContent *)content
+                       contentType:(NSString *)type
+                    inConversation:(JConversation *)conversation
+                         startTime:(long long)startTime
+                           endTime:(long long)endTime
+                          senderId:(NSString *)senderId {
+    if (conversation.conversationId.length == 0) {
+        return;
+    }
+    NSData *data = [content encode];
+    NSString *s = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (s.length == 0) {
+        return;
+    }
+    NSString *sql = [jUpdateMessageContent stringByAppendingString:jCustomRecallWhere];
+    NSMutableArray *args = [[NSMutableArray alloc] initWithArray:@[s, type, content.searchContent, @(conversation.conversationType), conversation.conversationId, conversation.subChannel, @(startTime), @(endTime)]];
+    if (senderId.length > 0) {
         sql = [sql stringByAppendingString:jAndSenderIs];
         [args addObject:senderId];
     }

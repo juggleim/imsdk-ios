@@ -65,6 +65,10 @@
                  message:(JMessage *)message
                     user:(JUserInfo *)userInfo;
 
+/// Callback when message list is updated in conversation.
+/// - Parameter conversation: Conversation identifier.
+- (void)messageListDidUpdateInConversation:(JConversation *)conversation;
+
 @end
 
 @protocol JMessageSyncDelegate <NSObject>

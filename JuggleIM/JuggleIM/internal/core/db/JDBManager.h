@@ -130,6 +130,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)deleteMessageByClientIds:(NSArray <NSNumber *> *)clientMsgNos;
 - (void)deleteMessageByMessageIds:(NSArray <NSString *> *)messageIds;
 - (void)clearMessagesIn:(JConversation *)conversation startTime:(long long)startTime senderId:(NSString *)senderId;
+- (void)customUpdateMessageContent:(JMessageContent *)content
+                       contentType:(NSString *)type
+                    inConversation:(JConversation *)conversation
+                    startTime:(long long)startTime
+                      endTime:(long long)endTime
+                     senderId:(NSString *)senderId;
 - (void)purgeMessagesBefore:(long long)timestamp
           conversationTypes:(NSArray<NSNumber *> *)conversationTypes;
 - (NSArray<JMessage *> *)getMessagesByMessageIds:(NSArray<NSString *> *)messageIds;

@@ -46,6 +46,7 @@
 #import "JUserStatusChangeMessage.h"
 #import "JEncryptUtility.h"
 #import "JIntervalGenerator.h"
+#import "JRecallCustomMessage.h"
 
 @interface JMessageManager () <JWebSocketMessageDelegate, JChatroomDelegate, JE2EEProvider>
 {
@@ -2455,6 +2456,7 @@
     [self registerContentType:[JDeleteConversationTagMessage class]];
     [self registerContentType:[JCreateConversationTagMessage class]];
     [self registerContentType:[JUserStatusChangeMessage class]];
+    [self registerContentType:[JRecallCustomMessage class]];
 }
 
 - (void)loopBroadcastMessage:(JMessageContent *)content
@@ -2887,6 +2889,28 @@
     return nil;
 }
 
+- (void)handleRecallCustomMessage:(JConcreteMessage *)message {
+    JRecallCustomMessage *content = (JRecallCustomMessage *)message.content;
+    long long startTime = content.startTime;
+    long long endTime = content.endTime;
+    NSString *senderId = content.senderId;
+    JConversation *conv = message.conversation;
+    
+    JRecallInfoMessage *recallInfo = [[JRecallInfoMessage alloc] init];
+    [self.core.dbManager customUpdateMessageContent:recallInfo
+                                        contentType:[JRecallInfoMessage contentType]
+                                     inConversation:conv
+                                          startTime:startTime
+                                            endTime:endTime senderId:senderId];
+    dispatch_async(self.core.delegateQueue, ^{
+        [self.delegates.allObjects enumerateObjectsUsingBlock:^(id<JMessageDelegate>  _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+            if ([obj respondsToSelector:@selector(messageListDidUpdateInConversation:)]) {
+                [obj messageListDidUpdateInConversation:conv];
+            }
+        }];
+    });
+}
+
 - (void)handleDeleteMsgMessageCmdMessage:(JConcreteMessage *)message {
     JDeleteMsgMessage * content = (JDeleteMsgMessage *)message.content;
     
@@ -2941,24 +2965,24 @@
 }
 
 - (void)handleClearHistoryMessageCmdMessage:(JConcreteMessage *)message {
-    JCleanMsgMessage * content = (JCleanMsgMessage *)message.content;
+    JCleanMsgMessage *content = (JCleanMsgMessage *)message.content;
     
-    long long starTime = content.cleanTime;
-    if (starTime == 0) {
-        starTime = [[NSDate date] timeIntervalSince1970] * 1000;
+    long long startTime = content.cleanTime;
+    if (startTime == 0) {
+        startTime = [[NSDate date] timeIntervalSince1970] * 1000;
     }
     
-    [self.core.dbManager clearMessagesIn:message.conversation startTime:starTime senderId:content.senderId];
+    [self.core.dbManager clearMessagesIn:message.conversation startTime:startTime senderId:content.senderId];
     dispatch_async(self.core.delegateQueue, ^{
         [self.delegates.allObjects enumerateObjectsUsingBlock:^(id<JMessageDelegate>  _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
             if ([obj respondsToSelector:@selector(messageDidClear:timestamp:senderId:)]) {
                 [obj messageDidClear:message.conversation
-                                     timestamp:starTime
+                                     timestamp:startTime
                                       senderId:content.senderId];
             }
         }];
     });
-    [self notifyMessageCleared:message.conversation startTime:starTime sendUserId:message.senderUserId];
+    [self notifyMessageCleared:message.conversation startTime:startTime sendUserId:message.senderUserId];
 }
 
 - (void)handleLogCommandMessage:(JConcreteMessage *)message {
@@ -3005,6 +3029,11 @@
             sendTime = obj.timestamp;
         } else if (obj.direction == JMessageDirectionReceive && !isStatusMessage) {
             receiveTime = obj.timestamp;
+        }
+        // recall custom
+        if ([obj.contentType isEqualToString:[JRecallCustomMessage contentType]]) {
+            [self handleRecallCustomMessage:obj];
+            return;
         }
         
         // user status change

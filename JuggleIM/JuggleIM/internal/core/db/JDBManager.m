@@ -344,6 +344,20 @@
     [self.messageDb clearMessagesIn:conversation startTime:startTime senderId:senderId];
 }
 
+- (void)customUpdateMessageContent:(JMessageContent *)content
+                       contentType:(NSString *)type
+                    inConversation:(JConversation *)conversation
+                         startTime:(long long)startTime
+                           endTime:(long long)endTime
+                          senderId:(NSString *)senderId {
+    [self.messageDb customUpdateMessageContent:content
+                                   contentType:type
+                                inConversation:conversation
+                                     startTime:startTime
+                                       endTime:endTime
+                                      senderId:senderId];
+}
+
 - (void)purgeMessagesBefore:(long long)timestamp
           conversationTypes:(NSArray<NSNumber *> *)conversationTypes {
     [self.messageDb purgeMessagesBefore:timestamp conversationTypes:conversationTypes];
