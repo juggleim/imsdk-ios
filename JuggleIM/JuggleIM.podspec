@@ -1,7 +1,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'JuggleIM'
-  s.version          = '1.10.2'
+  s.version          = '1.11.0'
   s.summary          = 'Juggle IM SDK.'
 
 # This description is used to generate tags and improve search results.
@@ -17,7 +17,7 @@ Juggle IM SDK for iOS.
   s.homepage         = 'https://juggle.im/'
   s.license          = { :type => "Copyright", :text => "Copyright 2024 Juggle" }
   s.author           = { 'lifei444' => '14392240@qq.com' }
-  s.source           = { :http => 'https://downloads.juggle.im/libs/ios/JuggleIM_v1_10_2.zip', :sha256 => '82c29f8bfddd1abc71c9737540bd7668785c00fd4f8d4c1b2a24a58d2993ff65' }
+  s.source           = { :http => 'https://downloads.juggle.im/libs/ios/JuggleIM_v1_11_0.zip', :sha256 => 'c6e49893d85581df098f353d9c834013a752b450a66f9d0ef686b56f9de7ca2d' }
 
   s.ios.deployment_target = '12.0'
   

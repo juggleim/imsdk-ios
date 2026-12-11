@@ -8,7 +8,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'JAgoraCall'
-  s.version          = '1.10.2'
+  s.version          = '1.11.0'
   s.summary          = 'Juggle Call With Agora.'
 
 # This description is used to generate tags and improve search results.
@@ -24,7 +24,7 @@ Pod::Spec.new do |s|
   s.homepage         = 'https://juggle.im/'
   s.license          = { :type => "Copyright", :text => "Copyright 2024 Juggle" }
   s.author           = { 'lifei444' => '14392240@qq.com' }
-  s.source           = { :http => 'https://downloads.juggle.im/libs/ios/JAgoraCall/JAgoraCall_v1_10_2.zip', :sha256 => '743df80eddaa4e7cf34c708a7978a068c6f6bdbac70c2a373259bb624b398805' }
+  s.source           = { :http => 'https://downloads.juggle.im/libs/ios/JAgoraCall/JAgoraCall_v1_11_0.zip', :sha256 => '376b65ab0cc0bacec7e8202690480bc6a11a07909f963962c0574c3152c17890' }
 
   s.ios.deployment_target = '12.0'
   

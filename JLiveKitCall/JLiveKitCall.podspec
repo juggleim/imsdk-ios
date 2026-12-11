@@ -1,7 +1,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'JLiveKitCall'
-  s.version          = '1.10.2'
+  s.version          = '1.11.0'
   s.summary          = 'Juggle Call With LiveKit.'
 
 # This description is used to generate tags and improve search results.
@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
   s.homepage         = 'https://juggle.im/'
   s.license          = { :type => "Copyright", :text => "Copyright 2024 Juggle" }
   s.author           = { 'lifei444' => '14392240@qq.com' }
-  s.source           = { :http => 'https://downloads.juggle.im/libs/ios/JLiveKitCall/JLiveKitCall_v1_10_2.zip', :sha256 => '8c7138a448acf939e1a29af24d14536a318b4df70d5d816f9ee1685779238006' }
+  s.source           = { :http => 'https://downloads.juggle.im/libs/ios/JLiveKitCall/JLiveKitCall_v1_11_0.zip', :sha256 => 'e514da73fbdd97ca6167d4e813951d6b5ac0a4ab611f06d21caf30de03d8419c' }
 
   s.ios.deployment_target = '13.0'
   
