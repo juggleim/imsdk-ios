@@ -391,13 +391,13 @@ inConversation:(JConversation *)conversation
 - (void)addConversationList:(NSArray <JConversation *> *)conversationList
                       toTag:(NSString *)tagId
                      userId:(NSString *)userId
-                    success:(void (^)(void))successBlock
+                    success:(void (^)(long long timestamp))successBlock
                       error:(void (^)(JErrorCodeInternal))errorBlock;
 
 - (void)removeConversationList:(NSArray <JConversation *> *)conversations
                        fromTag:(NSString *)tagId
                         userId:(NSString *)userId
-                       success:(void (^)(void))successBlock
+                       success:(void (^)(long long timestamp))successBlock
                          error:(void (^)(JErrorCodeInternal))errorBlock;
 
 - (void)fetchUserInfo:(NSString *)userId

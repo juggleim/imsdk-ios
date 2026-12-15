@@ -1320,7 +1320,7 @@ inConversation:(JConversation *)conversation
 - (void)addConversationList:(NSArray<JConversation *> *)conversationList
                       toTag:(NSString *)tagId
                      userId:(NSString *)userId
-                    success:(void (^)(void))successBlock
+                    success:(void (^)(long long timestamp))successBlock
                       error:(void (^)(JErrorCodeInternal))errorBlock {
     dispatch_async(self.sendQueue, ^{
         JLogI(@"WS-Send", @"add conversations to tag, tagId is %@, conversations count is %ld", tagId, conversationList.count);
@@ -1329,17 +1329,17 @@ inConversation:(JConversation *)conversation
                                             toTag:tagId
                                            userId:userId
                                             index:self.cmdIndex++];
-        [self simpleSendData:d
-                         key:key
-                     success:successBlock
-                       error:errorBlock];
+        [self timestampSendData:d
+                            key:key
+                        success:successBlock
+                          error:errorBlock];
     });
 }
 
 - (void)removeConversationList:(NSArray<JConversation *> *)conversations
                        fromTag:(NSString *)tagId
                         userId:(NSString *)userId
-                       success:(void (^)(void))successBlock
+                       success:(void (^)(long long timestamp))successBlock
                          error:(void (^)(JErrorCodeInternal))errorBlock {
     dispatch_async(self.sendQueue, ^{
         JLogI(@"WS-Send", @"remove conversations from tag, tagId is %@, conversations count is %ld", tagId, conversations.count);
@@ -1349,10 +1349,10 @@ inConversation:(JConversation *)conversation
                                              fromTag:tagId
                                               userId:userId
                                                index:self.cmdIndex++];
-        [self simpleSendData:d
-                         key:key
-                     success:successBlock
-                       error:errorBlock];
+        [self timestampSendData:d
+                            key:key
+                        success:successBlock
+                          error:errorBlock];
     });
 }
 

@@ -567,8 +567,9 @@
     [self.core.webSocket addConversationList:conversationList
                                        toTag:tagId
                                       userId:self.core.userId
-                                     success:^{
+                                     success:^(long long timestamp){
         JLogI(@"CONV-TagAdd", @"success");
+        [weakSelf.messageManager updateSendSyncTime:timestamp];
         [weakSelf.core.dbManager addConversations:conversationList toTag:tagId];
         dispatch_async(weakSelf.core.delegateQueue, ^{
             if (successBlock) {
@@ -608,8 +609,9 @@
     [self.core.webSocket removeConversationList:conversationList
                                         fromTag:tagId
                                          userId:self.core.userId
-                                        success:^{
+                                        success:^(long long timestamp) {
         JLogI(@"CONV-TagRemove", @"success");
+        [weakSelf.messageManager updateSendSyncTime:timestamp];
         [weakSelf.core.dbManager removeConversations:conversationList fromTag:tagId];
         dispatch_async(self.core.delegateQueue, ^{
             if (successBlock) {

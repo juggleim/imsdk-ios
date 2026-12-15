@@ -3093,9 +3093,6 @@
         
         // tag add conversation
         if ([obj.contentType isEqualToString:[JTagAddConvMessage contentType]]) {
-            if (obj.timestamp <= self.core.conversationSyncTime) {
-                return;
-            }
             JTagAddConvMessage *cmd = (JTagAddConvMessage *)obj.content;
             if (cmd.conversations.count == 0 || cmd.tagId == 0) {
                 return;
@@ -3108,9 +3105,6 @@
         
         // tag remove conversation
         if ([obj.contentType isEqualToString:[JTagDelConvMessage contentType]]) {
-            if (obj.timestamp <= self.core.conversationSyncTime) {
-                return;
-            }
             JTagDelConvMessage *cmd = (JTagDelConvMessage *)obj.content;
             if (cmd.conversations.count == 0 || cmd.tagId == 0) {
                 return;
