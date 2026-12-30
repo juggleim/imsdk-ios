@@ -50,6 +50,7 @@ typedef NS_ENUM(NSUInteger, JWebSocketStatus) {
 @property (nonatomic, strong) JWebSocketCommandManager *commandManager;
 @property (nonatomic, copy) NSString *signKey;
 @property (nonatomic, strong) NSDictionary <NSString *, NSString *> *connectHeaders;
+@property (nonatomic, assign) BOOL noKick;
 @end
 
 @implementation JWebSocket
@@ -75,7 +76,8 @@ typedef NS_ENUM(NSUInteger, JWebSocketStatus) {
       voipToken:(NSString *)voipToken
         servers:(nonnull NSArray *)servers
         signKey:(NSString *)signKey
-        headers:(nonnull NSDictionary<NSString *,NSString *> *)headers {
+        headers:(nonnull NSDictionary<NSString *,NSString *> *)headers
+         noKick:(BOOL)noKick {
     dispatch_async(self.sendQueue, ^{
         NSString *starAppKey = [JUtility maskAppKey:appKey];
         NSString *starToken = [JUtility maskToken:token];
@@ -86,6 +88,7 @@ typedef NS_ENUM(NSUInteger, JWebSocketStatus) {
         self.voipToken = voipToken;
         self.signKey = signKey;
         self.connectHeaders = headers;
+        self.noKick = noKick;
         
         [self resetSws];
         for (NSString *url in servers) {
@@ -1832,7 +1835,8 @@ inConversation:(JConversation *)conversation
                                          networkId:[JUtility currentNetWork]
                                             ispNum:[JUtility currentCarrier]
                                           clientIp:[JUtility getClientIP]
-                                          language:[JUtility getSystemLanguage]];
+                                          language:[JUtility getSystemLanguage]
+                                            noKick:self.noKick];
     NSError *err = nil;
     [sws sendData:d error:&err];
     if (err != nil) {

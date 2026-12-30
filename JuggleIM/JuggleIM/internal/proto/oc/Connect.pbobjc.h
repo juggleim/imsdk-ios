@@ -79,6 +79,7 @@ typedef GPB_ENUM(ConnectMsgBody_FieldNumber) {
   ConnectMsgBody_FieldNumber_Language = 18,
   ConnectMsgBody_FieldNumber_IsBackend = 19,
   ConnectMsgBody_FieldNumber_VoipToken = 20,
+  ConnectMsgBody_FieldNumber_NoKick = 21,
   ConnectMsgBody_FieldNumber_SecretNegotiate = 101,
 };
 
@@ -136,6 +137,8 @@ GPB_FINAL @interface ConnectMsgBody : GPBMessage
 
 /** voip token of iOS */
 @property(nonatomic, readwrite, copy, null_resettable) NSString *voipToken;
+
+@property(nonatomic, readwrite) BOOL noKick;
 
 /** Secret negotiation */
 @property(nonatomic, readwrite, copy, null_resettable) NSData *secretNegotiate;

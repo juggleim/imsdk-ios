@@ -269,7 +269,8 @@ typedef NS_ENUM(NSUInteger, JPBRtcRoomEventType) {
                         networkId:(NSString *)networkId
                            ispNum:(NSString *)ispNum
                          clientIp:(NSString *)clientIp
-                         language:(NSString *)language;
+                         language:(NSString *)language
+                           noKick:(BOOL)noKick;
 
 - (NSData *)sendMessageDataWithType:(NSString *)contentType
                             msgData:(NSData *)msgData

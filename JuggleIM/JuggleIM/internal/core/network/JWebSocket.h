@@ -92,7 +92,8 @@ NS_ASSUME_NONNULL_BEGIN
       voipToken:(NSString *)voipToken
         servers:(NSArray *)servers
         signKey:(NSString *)signKey
-        headers:(NSDictionary <NSString *, NSString *> *)headers;
+        headers:(NSDictionary <NSString *, NSString *> *)headers
+         noKick:(BOOL)noKick;
 
 - (void)disconnect:(BOOL)needPush;
 

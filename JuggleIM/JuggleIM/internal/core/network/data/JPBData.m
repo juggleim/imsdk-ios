@@ -247,7 +247,8 @@ typedef NS_ENUM(NSUInteger, JQos) {
                         networkId:(NSString *)networkId
                            ispNum:(NSString *)ispNum
                          clientIp:(NSString *)clientIp
-                         language:(nonnull NSString *)language {
+                         language:(nonnull NSString *)language
+                           noKick:(BOOL)noKick {
     ConnectMsgBody *connectMsg = [[ConnectMsgBody alloc] init];
     connectMsg.protoId = JProtoId;
     connectMsg.sdkVersion = JIMVersion;
@@ -269,6 +270,7 @@ typedef NS_ENUM(NSUInteger, JQos) {
     if (self.converter2) {
         connectMsg.secretNegotiate = [self.converter2 getPubKey];
     }
+    connectMsg.noKick = noKick;
     
     NSData *data = [self.converter encode:connectMsg.data];
     ImWebsocketMsg *sm = [self createImWebsocketMsg];

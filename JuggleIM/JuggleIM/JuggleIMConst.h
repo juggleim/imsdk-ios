@@ -54,6 +54,8 @@ typedef NS_ENUM(NSUInteger, JErrorCode) {
     JErrorCodeUserKickedByOtherClient = 11011,
     // User logged out.
     JErrorCodeUserLogOut = 11012,
+    // Other client already online
+    JErrorCodeOtherClientAlreadyOnline = 11024,
     
     // Not a friend.
     JErrorCodeNotFriend = 12009,

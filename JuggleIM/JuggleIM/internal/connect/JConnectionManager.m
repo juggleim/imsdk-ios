@@ -275,13 +275,16 @@
 - (void)connect {
     [self openDB];
     
+    BOOL noKick = self.core.session.length > 0;
+    
     [self.core.webSocket connect:self.core.appKey
                            token:self.core.token
                        pushToken:self.pushToken
                        voipToken:self.voipPushToken
                          servers:self.core.servers
                          signKey:self.signKey
-                         headers:self.connectHeaders];
+                         headers:self.connectHeaders
+                          noKick:noKick];
     
 //    JNaviTask *task = [JNaviTask taskWithUrls:self.core.naviUrls
 //                                       appKey:self.core.appKey
@@ -333,6 +336,10 @@
 
 - (void)pushSwitch:(BOOL)isBackground {
     [self.core.webSocket pushSwitch:isBackground userId:self.core.userId];
+}
+
+- (void)resetSession {
+    self.core.session = @"";
 }
 
 - (float)getReconnectInterval {
@@ -465,7 +472,8 @@
         code == JErrorCodeInternalUserProhibited ||
         code == JErrorCodeInternalUserKickedByOtherClient ||
         code == JErrorCodeInternalUserLogOut ||
-        code == JErrorCodeInternalConnectForbidden
+        code == JErrorCodeInternalConnectForbidden ||
+        code == JErrorCodeInternalOtherClientAlreadyOnline
         ) {
         return YES;
     }

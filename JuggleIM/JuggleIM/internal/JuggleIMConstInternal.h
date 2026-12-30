@@ -37,6 +37,8 @@ typedef NS_ENUM(NSUInteger, JErrorCodeInternal) {
     JErrorCodeInternalUserKickedByOtherClient = 11011,
     // User logged out.
     JErrorCodeInternalUserLogOut = 11012,
+    // Other client already online
+    JErrorCodeInternalOtherClientAlreadyOnline = 11024,
     
     // Not a friend relationship.
     JErrorCodeInternalNotFriend = 12009,

@@ -34,6 +34,7 @@
 - (float)getReconnectInterval;
 - (void)handleRemoteDisconnect;
 - (void)pushSwitch:(BOOL)isBackground;
+- (void)resetSession;
 
 - (void)notifyConnecting;
 - (void)notifyConnected:(NSString *)extra;

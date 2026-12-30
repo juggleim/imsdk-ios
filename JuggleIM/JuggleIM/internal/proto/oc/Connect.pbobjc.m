@@ -84,6 +84,7 @@ static GPBFileDescription ConnectRoot_FileDescription = {
 @dynamic language;
 @dynamic isBackend;
 @dynamic voipToken;
+@dynamic noKick;
 @dynamic secretNegotiate;
 
 typedef struct ConnectMsgBody__storage_ {
@@ -298,10 +299,19 @@ typedef struct ConnectMsgBody__storage_ {
         .dataType = GPBDataTypeString,
       },
       {
+        .name = "noKick",
+        .dataTypeSpecific.clazz = Nil,
+        .number = ConnectMsgBody_FieldNumber_NoKick,
+        .hasIndex = 21,
+        .offset = 22,  // Stored in _has_storage_ to save space.
+        .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldTextFormatNameCustom | GPBFieldClearHasIvarOnZero),
+        .dataType = GPBDataTypeBool,
+      },
+      {
         .name = "secretNegotiate",
         .dataTypeSpecific.clazz = Nil,
         .number = ConnectMsgBody_FieldNumber_SecretNegotiate,
-        .hasIndex = 21,
+        .hasIndex = 23,
         .offset = (uint32_t)offsetof(ConnectMsgBody__storage_, secretNegotiate),
         .flags = (GPBFieldFlags)(GPBFieldOptional | GPBFieldTextFormatNameCustom | GPBFieldClearHasIvarOnZero),
         .dataType = GPBDataTypeBytes,
@@ -317,8 +327,8 @@ typedef struct ConnectMsgBody__storage_ {
                                          flags:(GPBDescriptorInitializationFlags)(GPBDescriptorInitializationFlag_UsesClassRefs | GPBDescriptorInitializationFlag_Proto3OptionalKnown | GPBDescriptorInitializationFlag_ClosedEnumSupportKnown)];
     #if !GPBOBJC_SKIP_MESSAGE_TEXTFORMAT_EXTRAS
       static const char *extraTextFormatInfo =
-        "\017\001\007\000\002\n\000\005\010\000\007\r\000\010\013\000\t\017\000\n\t\000\013\t\000\r\010\000\016\013\000\017\013\000\021\n\000\023\t\000"
-        "\024\t\000e\017\000";
+        "\020\001\007\000\002\n\000\005\010\000\007\r\000\010\013\000\t\017\000\n\t\000\013\t\000\r\010\000\016\013\000\017\013\000\021\n\000\023\t\000"
+        "\024\t\000\025\006\000e\017\000";
       [localDescriptor setupExtraTextInfo:extraTextFormatInfo];
     #endif  // !GPBOBJC_SKIP_MESSAGE_TEXTFORMAT_EXTRAS
     #if defined(DEBUG) && DEBUG

@@ -27,6 +27,7 @@
             NSString *token = userInfo[@"token"];
             [self.connectionManager updateToken:token];
             [self.connectionManager notifyConnecting];
+            [self.connectionManager resetSession];
             [self.connectionManager transitionToConnectingState];
             result = YES;
             break;
